@@ -101,7 +101,8 @@ html.rol-property-embed .container{width:min(1180px,96%)}
 html.rol-property-embed #analysis,html.rol-property-embed #contractor,html.rol-property-embed #rehabSection,html.rol-property-embed #taxLien,html.rol-property-embed #taxYield,html.rol-property-embed #calculators,html.rol-property-embed #vault{scroll-margin-top:12px}
 html.rol-property-embed .section-shell{margin-top:10px}
 </style>
-<style id="rol-calling-card-style">.rol-calling-card{margin:22px auto;padding:18px;max-width:1100px;border:1px solid rgba(100,228,237,.24);border-radius:16px;background:rgba(10,25,37,.82);color:inherit}.rol-calling-card p{opacity:.8}.rol-video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#050b11}.rol-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style><style id="rolyfe-responsive-overflow-guard">html,body{width:100%;max-width:100%;overflow-x:hidden}*,*::before,*::after{box-sizing:border-box}.container,.section-shell,.section-content,.hero-grid,.dashboard,.capital-grid,.grid,.underwriting-grid,.link-grid,.live-grid,.row-grid,.bo-grid,.bo-form,.bo-results{min-width:0;max-width:100%}img,svg,canvas,video,iframe{max-width:100%}input,select,textarea,button{max-width:100%}@media(max-width:390px){.container{width:calc(100% - 16px)}.section-content{min-width:0;overflow-wrap:anywhere}.nav-links a{overflow-wrap:anywhere}.panel,.card,.section-shell{min-width:0;max-width:100%}}</style>\n</head>
+<style id="rol-calling-card-style">.rol-calling-card{margin:22px auto;padding:18px;max-width:1100px;border:1px solid rgba(100,228,237,.24);border-radius:16px;background:rgba(10,25,37,.82);color:inherit}.rol-calling-card p{opacity:.8}.rol-video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#050b11}.rol-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style><style id="rolyfe-responsive-overflow-guard">html,body{width:100%;max-width:100%;overflow-x:hidden}*,*::before,*::after{box-sizing:border-box}.container,.section-shell,.section-content,.hero-grid,.dashboard,.capital-grid,.grid,.underwriting-grid,.link-grid,.live-grid,.row-grid,.bo-grid,.bo-form,.bo-results{min-width:0;max-width:100%}img,svg,canvas,video,iframe{max-width:100%}input,select,textarea,button{max-width:100%}@media(max-width:390px){.container{width:calc(100% - 16px)}.section-content{min-width:0;overflow-wrap:anywhere}.nav-links a{overflow-wrap:anywhere}.panel,.card,.section-shell{min-width:0;max-width:100%}}</style>
+</head>
 
 <body>
 <header>
@@ -113,6 +114,7 @@ html.rol-property-embed .section-shell{margin-top:10px}
       <a href="#contractor">Contractor</a><a href="#rehabSection">Rehab</a><a href="#taxLien">Tax/Lien</a><a href="#taxYield">Tax Yield / OTC</a>
       <a href="#underwriting">Underwriting</a><a href="#capital">Capital</a><a href="#globalIntelligence">Global</a><a href="#research">Research</a><a href="#markets">Markets</a><a href="#calculators">Auction Tools</a><a href="#vault">Link Vault</a><a href="./investor-pathway.html" target="_blank" rel="noopener">Investor Profile</a><a href="./tax-sale-state-guide.html" target="_blank" rel="noopener">State Strategy Map</a>
     </nav>
+    <details id="auctionTopTools"><summary>Tools &amp; RO’Lyfe Hub</summary><div id="auctionTopToolsBody"></div></details>
   </div>
 </header>
 
@@ -384,7 +386,8 @@ html.rol-property-embed .section-shell{margin-top:10px}
 <button class="btn primary" type="button" id="otcYieldCalculate">Calculate Yield</button>
 </div>
 <div class="result" id="otcYieldResult" aria-live="polite">Enter assumptions and calculate.</div>
-</div>\n<div class="card" style="margin-top:15px"><h3>Yield Guardrail</h3><p class="muted">A quoted statutory rate is not the same as realized annualized yield. Account for purchase price, bid method, penalties, fees, redemption timing, discounts, servicing/admin costs and principal risk.</p></div>
+</div>
+<div class="card" style="margin-top:15px"><h3>Yield Guardrail</h3><p class="muted">A quoted statutory rate is not the same as realized annualized yield. Account for purchase price, bid method, penalties, fees, redemption timing, discounts, servicing/admin costs and principal risk.</p></div>
 </div></div></div></section>
 
 <section id="underwriting"><div class="container">
@@ -1260,5 +1263,44 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .weather-city.orange{border-color:#fb923c!important}
 </style>
 <script src="https://rolrichman.github.io/rolyfe-personal-trading-desk/shared/rolyfe-global-tools.js?v=20261116-3" defer></script>
-</body>
+<style id="auction-compact-shell">
+#auctionTopTools,#auctionQuickDock{display:none}
+@media(max-width:900px){
+html{zoom:1!important;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body>header{position:relative;top:auto;z-index:1000}
+body>header>.nav{width:calc(100% - 24px);min-height:0;padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body>header .logo{flex:1 1 0;min-width:0;font-size:clamp(15px,4vw,20px);line-height:1.25;overflow-wrap:anywhere}
+body>header .mobile-nav-toggle{display:block;flex:none;min-height:42px;margin:0}
+body>header #mainNavLinks{display:none;order:2;flex:0 0 100%;width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+body>header #mainNavLinks.mobile-open{display:grid}
+#auctionTopTools{display:block;order:3;flex:0 0 100%;min-width:0;border:1px solid var(--border2);border-radius:10px;padding:0 10px;background:var(--panel3)}
+#auctionTopTools>summary{cursor:pointer;min-height:40px;align-content:center;font-size:13px;font-weight:750;color:var(--accent2)}
+#auctionTopToolsBody{display:grid;gap:8px;padding:8px 0;min-width:0}
+#auctionTopToolsBody .rol-trigger{position:static!important;inset:auto!important;transform:none!important;width:100%;min-height:40px;margin:0;border-radius:8px;box-shadow:none}
+#auctionTopToolsBody #rol-global-tools{position:relative!important;inset:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important;padding:5px!important;gap:6px;z-index:auto}
+#auctionTopToolsBody #rol-global-tools .rol-global-compact,#auctionTopToolsBody #rol-global-tools .rol-global-compact-meta,#auctionTopToolsBody #rol-global-tools .rol-global-accessibility{flex-wrap:wrap;min-width:0;gap:5px}
+#auctionTopToolsBody #rol-global-tools .rol-global-accessibility select{min-width:0;max-width:100%}
+#auctionTopToolsBody #rol-global-tools .rol-global-content,#auctionTopToolsBody #rol-global-tools .rol-global-translation-status:not([hidden]){position:static!important;inset:auto!important;width:100%!important;max-width:100%;min-width:0;grid-template-columns:minmax(0,1fr);box-shadow:none}
+#rolyfeResearchDock>.rolpr-shell-summary{min-height:40px!important;padding:9px 12px!important;font-size:13px!important;line-height:1.4!important}
+body>.hero{padding:22px 0 18px}
+body>.hero h1{font-size:clamp(28px,7.6vw,42px)}
+#auctionQuickDock:not([hidden]){display:flex;align-items:end;gap:6px;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:2200;pointer-events:none}
+#auctionQuickDock>*{pointer-events:auto}
+#auctionQuickDock .ai-underwriter-float,#auctionQuickDock .rol-ai-fab{position:static!important;inset:auto!important;transform:none!important;flex:0 0 auto;margin:0;box-shadow:none}
+#auctionQuickDock .ai-underwriter-button,#auctionQuickDock .rol-ai-fab{width:auto!important;min-width:44px;min-height:44px;height:44px!important;padding:6px 10px!important;border-radius:10px!important;font-size:13px!important}
+#auctionQuickDock .ai-underwriter-button{font-size:20px!important}
+#auctionQuickShortcuts{position:relative;flex:1;min-width:0;border:1px solid var(--border2);border-radius:10px;background:#10243b;box-shadow:0 8px 24px #0006}
+#auctionQuickShortcuts>summary{cursor:pointer;text-align:center;min-height:44px;align-content:center;font-size:13px;font-weight:750;color:#e8faff;padding:4px}
+#auctionQuickActions{position:absolute;bottom:calc(100% + 6px);left:0;min-width:min(300px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:55dvh;overflow:auto;overscroll-behavior:contain;display:grid;gap:7px;padding:8px;border:1px solid var(--border2);background:#0b1426;border-radius:10px}
+#auctionQuickActions .rol-fixed,#auctionQuickActions .rol-agent,#auctionQuickActions .rol-gapper-trigger,#auctionQuickActions .rol-review-trigger,#auctionQuickActions .back-to-top{position:static!important;inset:auto!important;transform:none!important;margin:0;width:100%!important;height:auto!important;min-height:40px;box-shadow:none;animation:none!important;border-radius:8px!important;font-size:12px!important;white-space:normal;opacity:1;visibility:visible}
+#auctionQuickActions .rol-fixed{display:flex;flex-wrap:wrap;gap:5px}
+#auctionQuickActions .rol-fixed button{flex:1 1 70px;min-height:40px}
+#auctionQuickActions .rol-agent:after{display:none}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.rolhub{top:12px!important;max-height:calc(100dvh - 24px)!important;z-index:32000!important}
+.rol-gapper-panel,.rol-review-panel{bottom:calc(66px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 90px)!important;z-index:32000!important}
+.ai-underwriter-panel{bottom:calc(66px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 90px)!important}
+}
+@media print{#auctionTopTools,#auctionQuickDock{display:none!important}}
+</style><script id="auction-compact-shell-script">(()=>{"use strict";const g=id=>document.getElementById(id),mq=matchMedia("(max-width:900px)"),top=g("auctionTopTools"),topBody=g("auctionTopToolsBody"),root=document.documentElement;const dock=document.createElement("div");dock.id="auctionQuickDock";dock.hidden=true;dock.innerHTML='<details id="auctionQuickShortcuts"><summary>Quick tools</summary><div id="auctionQuickActions"></div></details>';document.body.append(dock);const quick=g("auctionQuickShortcuts"),actions=g("auctionQuickActions"),saved=new Map();function move(el,to){if(!el||el.parentNode===to)return;if(!saved.has(el)){const marker=document.createComment("auction original location");el.before(marker);saved.set(el,marker)}to.append(el)}function apply(){if(mq.matches){move(g("rol-global-tools"),topBody);move(document.querySelector(".rol-trigger"),topBody);for(const sel of [".rol-fixed",".rol-gapper-trigger",".rol-review-trigger",".back-to-top",".rol-agent"])move(document.querySelector(sel),actions);const agent=document.querySelector(".rol-agent");if(agent&&agent.textContent.trim()==="◈")agent.textContent="AI Underwriter";move(document.querySelector(".ai-underwriter-float"),dock);move(document.querySelector(".rol-ai-fab"),dock);dock.hidden=false}else{for(const [el,marker] of saved){if(marker.parentNode)marker.after(el);marker.remove()}saved.clear();top.open=false;quick.open=false;dock.hidden=true}}let queued=false;const obs=new MutationObserver(()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;apply()})});obs.observe(document.body,{childList:true});const nav=document.querySelector("body>header>.nav");if(nav)obs.observe(nav,{childList:true});if(mq.addEventListener)mq.addEventListener("change",apply);else mq.addListener(apply);window.addEventListener("load",apply);apply();top.addEventListener("toggle",()=>{if(top.open)quick.open=false});quick.addEventListener("toggle",()=>{if(quick.open)top.open=false});actions.addEventListener("click",e=>{if(e.target.closest("button"))quick.open=false});document.addEventListener("click",e=>{if(mq.matches&&quick.open&&!dock.contains(e.target))quick.open=false});})();</script></body>
 </html>
