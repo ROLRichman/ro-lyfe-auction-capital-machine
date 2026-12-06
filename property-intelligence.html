@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://ykmdyfbklvuoseqdjnxy.supabase.co; base-uri 'none'; form-action 'none'"><title>RO’Lyfe Secure Property Intelligence</title>
+<style> *{box-sizing:border-box}body{margin:0;background:#070b16;color:#f4f7fb;font:16px/1.5 system-ui,sans-serif}main{width:min(680px,94%);margin:32px auto}section{border:1px solid #263451;border-radius:18px;padding:22px;background:#10182b;margin:16px 0}h1{font-size:clamp(26px,6vw,40px);line-height:1.2}h2{font-size:20px}a{color:#66d9ff}label{display:block;margin:12px 0}input{width:100%;background:#070b16;border:1px solid #34476a;color:white;border-radius:8px;padding:12px;font:inherit}button{font:inherit;background:#66d9ff;color:#07111e;font-weight:700;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;margin:6px 4px 6px 0}button:disabled{opacity:.5;cursor:default}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;background:#070b16;padding:12px;border-radius:8px}small,p{color:#aebbd0}[hidden]{display:none!important}</style></head>
+<body><main><a href="./">← Auction Capital Machine</a><h1>RO’Lyfe Secure Property Intelligence™</h1><p>Restricted access • Funding engine test • No live ATTOM calls</p>
+<section id="login"><h2>Approved account sign-in</h2><form id="form"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button id="submit" type="submit">Sign in</button></form><small>Use your existing Supabase application account, not your ATTOM key or dashboard password. Session stays in memory and expires when this page is refreshed.</small></section>
+<section id="tools" hidden><h2>Authorized funding test</h2><button id="status" type="button">Check access</button><button id="funding" type="button">Run sample funding calculation</button><button id="logout" type="button">Sign out</button><p>Sample calculation only: $300,000 property, $225,000 loan, 7.5% rate, 30 years. Live property searches are not offered on this page.</p></section>
+<section><h2>Test result</h2><pre id="output" role="status" aria-live="polite">Sign in to begin.</pre></section></main>
+<script>
+"use strict";
+const URL_BASE="https://ykmdyfbklvuoseqdjnxy.supabase.co";
+const PUBLIC_KEY="sb_publishable_FaJPNdtRsZTemxpbp98F2g_U9ngkFaG";
+const $=id=>document.getElementById(id);
+let token=null,busy=false;
+function show(x){$("output").textContent=typeof x==="string"?x:JSON.stringify(x,null,2)}
+function signedIn(value){$("login").hidden=value;$("tools").hidden=!value;}
+function setBusy(value){busy=value;for(const id of ["submit","status","funding","logout"])$(id).disabled=value;}
+async function call(path,body,bearer){
+ const headers={apikey:PUBLIC_KEY,"Content-Type":"application/json"};
+ if(bearer)headers.Authorization="Bearer "+bearer;
+ const res=await fetch(URL_BASE+path,{method:"POST",headers,body:JSON.stringify(body),cache:"no-store",redirect:"error",signal:AbortSignal.timeout(60000)});
+ const data=await res.json().catch(()=>null);
+ return {ok:res.ok,status:res.status,data};
+}
+async function gateway(body){
+ if(!token){signedIn(false);show("Sign in required.");return;}
+ const r=await call("/functions/v1/rol-property-intelligence-v8",body,token);
+ if(r.status===401){token=null;signedIn(false);show("Session expired. Sign in again.");return;}
+ show(r.data??("HTTP "+r.status));
+ return r;
+}
+$("form").addEventListener("submit",async e=>{
+ e.preventDefault();if(busy)return;setBusy(true);show("Checking account…");
+ try{
+  const r=await call("/auth/v1/token?grant_type=password",{email:$("email").value.trim(),password:$("password").value});
+  if(!r.ok||typeof r.data?.access_token!=="string"){show("Sign-in failed. Check your application account credentials.");return;}
+  token=r.data.access_token;
+  const check=await gateway({action:"status"});
+  if(check?.ok&&check.data?.approved===true){signedIn(true);}
+  else{token=null;signedIn(false);}
+ }catch{token=null;signedIn(false);show("Connection unavailable. Try again.");}
+ finally{$("password").value="";setBusy(false);}
+});
+async function run(body){if(busy)return;setBusy(true);try{await gateway(body)}catch{show("Gateway unavailable. Try again.")}finally{setBusy(false)}}
+$("status").onclick=()=>run({action:"status"});
+$("funding").onclick=()=>run({action:"route",module:"funding",input:{propertyValue:300000,loanAmount:225000,annualRate:7.5,termYears:30,monthlyRent:2500,annualTaxes:2400,annualInsurance:1500,monthlyHoa:0}});
+$("logout").onclick=async()=>{if(busy)return;setBusy(true);const old=token;token=null;signedIn(false);try{if(old)await call("/auth/v1/logout",{},old)}catch{}finally{show("Signed out on this page.");setBusy(false)}};
+</script></body></html>
