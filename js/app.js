@@ -423,11 +423,12 @@
       profit -
       contingency;
 
+    const openingBid = getNumber("openingBid");
+    const purchaseBasis = Math.max(currentBid > 0 ? currentBid : openingBid, 0);
+    const ceilingProjectCost = Math.max(maxAcquisition, 0) + rehab + closing + holding + financingCosts + contingency;
+    const ceilingCapitalNeed = Math.max(ceilingProjectCost - buyerCapital, 0);
     const projectCost =
-      Math.max(
-        maxAcquisition,
-        0
-      ) +
+      purchaseBasis +
       rehab +
       closing +
       holding +
@@ -443,7 +444,7 @@
 
     const bidRoom =
       maxAcquisition -
-      currentBid;
+      purchaseBasis;
 
     const grossSpread =
       arv -
@@ -462,6 +463,10 @@
       contingency,
       buyerCapital,
       currentBid,
+      openingBid,
+      purchaseBasis,
+      ceilingProjectCost,
+      ceilingCapitalNeed,
 
       maxAcquisition,
       projectCost,
