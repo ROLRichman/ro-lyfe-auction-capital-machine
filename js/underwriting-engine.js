@@ -327,9 +327,9 @@
         try {
             if (
                 window.ROLyfeDealEngine &&
-                typeof window.ROLyfeDealEngine.snapshot === "function"
+                typeof window.ROLyfeDealEngine.calculate === "function"
             ) {
-                external = window.ROLyfeDealEngine.snapshot();
+                external = window.ROLyfeDealEngine.calculate();
             }
         } catch (error) {
             external = null;
@@ -356,11 +356,11 @@
             number("selling");
 
         const financingCosts =
-            external?.financingCosts ??
+            external?.financing ??
             number("financingCosts");
 
         const profit =
-            external?.profit ??
+            external?.requiredProfit ??
             number("profit");
 
         const contingency =
@@ -384,8 +384,11 @@
                 contingency;
         }
 
+        const currentBid = number("currentBid");
+        const openingBid = number("openingBid");
+        const purchaseBasis = Math.max(currentBid > 0 ? currentBid : openingBid, 0);
         const projectCost =
-            Math.max(maxAcquisition, 0) +
+            purchaseBasis +
             rehab +
             closing +
             holding +
@@ -398,6 +401,9 @@
 
         const capitalNeed =
             Math.max(projectCost - buyerCapital, 0);
+
+        const ceilingProjectCost = Math.max(maxAcquisition, 0) + rehab + closing + holding + financingCosts + contingency;
+        const ceilingCapitalNeed = Math.max(ceilingProjectCost - buyerCapital, 0);
 
         const grossSpread =
             arv -
@@ -432,12 +438,14 @@
 
             grossSpread,
 
-            currentBid:
-                number("currentBid"),
+            currentBid,
+            openingBid,
+            purchaseBasis,
+            ceilingProjectCost,
+            ceilingCapitalNeed,
 
             bidRoom:
-                maxAcquisition -
-                number("currentBid")
+                maxAcquisition - purchaseBasis
         };
     }
 
