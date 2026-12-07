@@ -95,7 +95,7 @@
     const t=totals();
     const values={"acx-total-verified":money(t.verified),"acx-total-spent":money(t.spent),"acx-total-reserved":money(t.reserved),"acx-total-deployable":money(t.deployable),"acx-total-pending":money(t.pending),"acx-total-credit":money(t.credit)};
     Object.entries(values).forEach(([id,value])=>{if($(id))$(id).textContent=value;});
-    if($("acx-funds-free"))$("acx-funds-free").value=money(r.capital.deployable);
+    if($("acx-funds-free"))$("acx-funds-free").value=money(t.deployable);
     if($("acx-overdrawn"))$("acx-overdrawn").textContent=t.overdrawn>0?"Ledger warning: recorded spending exceeds verified capital by "+money(t.overdrawn)+".":"";
   }
   function updateCalculation(){
