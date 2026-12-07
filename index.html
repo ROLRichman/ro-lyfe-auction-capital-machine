@@ -278,11 +278,14 @@ html.rol-property-embed .section-shell{margin-top:10px}
 <div class="button-row"><button class="btn primary" type="button" onclick="calculateDealUI()">Calculate Deal</button></div>
 <div class="result"><div class="result-grid">
   <div class="result-item"><span>Maximum Acquisition</span><strong id="maxAcquisition">$0</strong></div>
-  <div class="result-item"><span>Total Project Cost</span><strong id="projectCost">$0</strong></div>
-  <div class="result-item"><span>Capital Needed</span><strong id="capitalNeed">$0</strong></div>
+  <div class="result-item"><span>Project Cost at Entered Bid</span><strong id="projectCost">$0</strong></div>
+  <div class="result-item"><span>Capital Needed at Entered Bid</span><strong id="capitalNeed">$0</strong></div>
   <div class="result-item"><span>Bid Room</span><strong id="bidRoom">$0</strong></div>
   <div class="result-item"><span>Gross Spread</span><strong id="grossSpread">$0</strong></div>
   <div class="result-item"><span>Next Bid</span><strong id="analysisNextBid">$0</strong></div>
+<div class="result-item"><span>Project Cost at Ceiling</span><strong id="ceilingProjectCost">$0</strong></div>
+<div class="result-item"><span>Capital Needed at Ceiling</span><strong id="ceilingCapitalNeed">$0</strong></div>
+<div class="result-item"><span>Entered Purchase Basis</span><strong id="enteredPurchaseBasis">$0</strong></div>
 </div><div id="dealStatus"></div></div>
 </div>
 </div></div></div>
@@ -392,8 +395,9 @@ html.rol-property-embed .section-shell{margin-top:10px}
 
 <section id="underwriting"><div class="container">
 <div class="section-shell">
-<button class="section-toggle" type="button" onclick="toggleSection(this)"><div class="section-toggle-left"><div class="section-toggle-icon">📊</div><div class="section-toggle-title"><small>06 — CREDIT / EXPERIENCE</small><strong>Underwriting &amp; Track Record</strong></div></div><span class="section-chevron">▼</span></button>
+<button class="section-toggle" type="button" onclick="toggleSection(this)"><div class="section-toggle-left"><div class="section-toggle-icon">📊</div><div class="section-toggle-title"><small>06 — CREDIT / EXPERIENCE</small><strong>RO’Lyfe Underwriting Workspace™</strong></div></div><span class="section-chevron">▼</span></button>
 <div class="section-content">
+<div class="form-card"><h3>Root Of Lyfe LLC · Preliminary Underwriting &amp; Track Record</h3><p class="muted">Our working environment for property review, deal structuring and preparation for independent lender underwriting. This public page is not an authenticated borrower portal. For demonstrations use fictional data only; do not enter SSNs, financial account details, borrower documents or confidential client information. Browser-local records are not a secure shared case-management system. Financing remains subject to lender review and approval.</p></div>
 <div class="form-card"><div class="form-grid">
   <div class="field"><label for="primaryGuarantor">Primary Guarantor Name</label><input id="primaryGuarantor"></div>
   <div class="field"><label for="borrowingEntity">Borrowing Entity</label><input id="borrowingEntity"></div>
@@ -422,7 +426,7 @@ html.rol-property-embed .section-shell{margin-top:10px}
   <div class="result-item"><span>Maximum Acquisition</span><strong id="uwMax">$0</strong></div>
   <div class="result-item"><span>Rehab</span><strong id="uwRehab">$0</strong></div>
   <div class="result-item"><span>Current Bid</span><strong id="uwBid">$0</strong></div>
-  <div class="result-item"><span>Capital Needed</span><strong id="uwCapital">$0</strong></div>
+  <div class="result-item"><span>Capital Needed at Entered Bid</span><strong id="uwCapital">$0</strong></div>
   <div class="result-item"><span>Bid Room</span><strong id="uwBidRoom">$0</strong></div>
 </div></div>
 </div>
@@ -639,7 +643,7 @@ document.addEventListener("click",function(e){if(!e.target.closest("header")){co
 document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("#mainNavLinks a").forEach(a=>a.addEventListener("click",()=>{const nav=document.getElementById("mainNavLinks"),btn=document.querySelector(".mobile-nav-toggle");nav?.classList.remove("mobile-open");if(btn){btn.setAttribute("aria-expanded","false");btn.textContent="☰";}}));});
 function toggleSection(button){
   const shell=button.closest(".section-shell");
-  if(shell) shell.classList.toggle("open");
+  if(shell){const open=shell.classList.toggle("open");button.setAttribute("aria-expanded",String(open));}
 }
 
 function askStateYieldAI(){
@@ -675,19 +679,24 @@ function calculateDealUI(){
         financing=num("financingCosts"),profit=num("profit"),contingency=num("contingency"),buyer=num("buyerCapital"),bid=num("currentBid");
   const max=Math.max(arv-rehab-closing-holding-selling-financing-profit-contingency,0);
   /* Use current bid, falling back to opening bid when the auction has not received a live bid yet. */
-  const purchase=bid>0?bid:num("openingBid");
+  const purchase=Math.max(bid>0?bid:num("openingBid"),0);
   const project=purchase+rehab+closing+holding+financing+contingency;
   const need=Math.max(project-buyer,0),room=max-purchase,spread=arv-project-selling;
   $("maxAcquisition").textContent=money(max); $("projectCost").textContent=money(project); $("capitalNeed").textContent=money(need);
   $("bidRoom").textContent=money(room); $("grossSpread").textContent=money(spread);
+  const ceilingProjectCost=max+rehab+closing+holding+financing+contingency;
+  const ceilingCapitalNeed=Math.max(ceilingProjectCost-buyer,0);
+  $("ceilingProjectCost").textContent=money(ceilingProjectCost);
+  $("ceilingCapitalNeed").textContent=money(ceilingCapitalNeed);
+  $("enteredPurchaseBasis").textContent=purchase>0?money(purchase):"NO BID ENTERED";
   $("analysisNextBid").textContent=money(purchase+(num("bidIncrement")||0));
   $("dashboardBid").textContent=money(bid); $("dashboardMax").textContent=money(max); $("dashboardCapital").textContent=money(need);
   $("capitalRouteNeed").textContent=money(need); $("capitalRouteBuyer").textContent=money(buyer); $("capitalRouteGap").textContent=money(need);
   $("uwArv").textContent=money(arv); $("uwMax").textContent=money(max); $("uwRehab").textContent=money(rehab);
   $("uwBid").textContent=money(bid); $("uwCapital").textContent=money(need); $("uwBidRoom").textContent=money(room);
   const status=$("dealStatus");
-  if(status) status.innerHTML=room<0?'<div class="status red">CURRENT BID IS ABOVE YOUR CALCULATED ACQUISITION CEILING</div>':room===0?'<div class="status yellow">CURRENT BID IS AT THE CALCULATED CEILING</div>':'<div class="status green">CURRENT BID IS BELOW THE CALCULATED CEILING</div>';
-  return {arv,rehab,closing,holding,selling,financing,profit,contingency,buyer,bid,purchase,max,project,need,room,spread};
+  if(status) status.innerHTML=arv<=0||purchase<=0?'<div class="status yellow">ENTER AN ARV AND CURRENT OR OPENING BID — ESTIMATES INCOMPLETE</div>':room<0?'<div class="status red">CURRENT BID IS ABOVE YOUR CALCULATED ACQUISITION CEILING</div>':room===0?'<div class="status yellow">CURRENT BID IS AT THE CALCULATED CEILING</div>':'<div class="status green">CURRENT BID IS BELOW THE CALCULATED CEILING</div>';
+  return {arv,rehab,closing,holding,selling,financing,profit,contingency,buyer,bid,purchase,max,project,need,room,spread,ceilingProjectCost,ceilingCapitalNeed};
 }
 
 function calculateRehabUI(){
@@ -1200,8 +1209,8 @@ calc();
 })();
 </script><script id="rol-tax-yield-hash-open">
 (function(){
-function reveal(){if(location.hash==="#taxYield"){const shell=document.querySelector("#taxYield .section-shell");if(shell)shell.classList.add("open");}}
-reveal();window.addEventListener("hashchange",reveal);
+function reveal(){const id=location.hash.slice(1);if(!id)return;const section=document.getElementById(id);const shell=section?.matches(".section-shell")?section:section?.querySelector(".section-shell")||section?.closest(".section-shell");if(shell){shell.classList.add("open");shell.querySelector(".section-toggle")?.setAttribute("aria-expanded","true");}}
+reveal();window.addEventListener("hashchange",reveal);document.addEventListener("DOMContentLoaded",reveal);document.addEventListener("click",event=>{const a=event.target.closest?.('a[href^="#"]');if(a&&a.hash===location.hash)reveal();});
 })();
 </script>
 <style id="rol-device-compatibility">
