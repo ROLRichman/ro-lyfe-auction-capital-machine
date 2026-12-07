@@ -141,18 +141,15 @@
 
 
     /*
-      Project cost uses the acquisition
-      price when positive.
-
-      We do not allow a negative acquisition
-      price to reduce the project cost.
+      Project cost uses the current bid or opening bid.
+      Ceiling economics are tracked separately.
+      No entered bid means purchase basis is zero.
     */
 
-    const acquisitionUsed =
-      Math.max(
-        maxAcquisition,
-        0
-      );
+    const openingBid = num(input.openingBid ?? field("openingBid"));
+    const acquisitionUsed = Math.max(currentBid > 0 ? currentBid : openingBid, 0);
+    const ceilingProjectCost = Math.max(maxAcquisition, 0) + rehab + closing + holding + financing + contingency;
+    const ceilingCapitalNeed = Math.max(ceilingProjectCost - buyerCapital, 0);
 
 
     const projectCost =
@@ -174,7 +171,7 @@
 
     const bidRoom =
       maxAcquisition
-      - currentBid;
+      - acquisitionUsed;
 
 
     /*
@@ -195,7 +192,7 @@
     */
 
     const bidVariance =
-      currentBid
+      acquisitionUsed
       - maxAcquisition;
 
 
@@ -254,6 +251,9 @@
       maxAcquisition,
 
       acquisitionUsed,
+      openingBid,
+      ceilingProjectCost,
+      ceilingCapitalNeed,
 
       projectCost,
 
@@ -606,6 +606,9 @@
         money(
           result.currentBid
         ),
+      "Purchase Basis": money(result.acquisitionUsed),
+      "Ceiling Project Cost": money(result.ceilingProjectCost),
+      "Ceiling Capital Requirement": money(result.ceilingCapitalNeed),
 
       "Bid Room":
         money(
