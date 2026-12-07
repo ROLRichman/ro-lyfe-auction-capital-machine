@@ -677,14 +677,14 @@ function calculateDealUI(){
   }
   const arv=num("arv"),rehab=num("rehab"),closing=num("closing"),holding=num("holding"),selling=num("selling"),
         financing=num("financingCosts"),profit=num("profit"),contingency=num("contingency"),buyer=num("buyerCapital"),bid=num("currentBid");
-  const max=Math.max(arv-rehab-closing-holding-selling-financing-profit-contingency,0);
+  const max=arv-rehab-closing-holding-selling-financing-profit-contingency;
   /* Use current bid, falling back to opening bid when the auction has not received a live bid yet. */
   const purchase=Math.max(bid>0?bid:num("openingBid"),0);
   const project=purchase+rehab+closing+holding+financing+contingency;
   const need=Math.max(project-buyer,0),room=max-purchase,spread=arv-project-selling;
   $("maxAcquisition").textContent=money(max); $("projectCost").textContent=money(project); $("capitalNeed").textContent=money(need);
   $("bidRoom").textContent=money(room); $("grossSpread").textContent=money(spread);
-  const ceilingProjectCost=max+rehab+closing+holding+financing+contingency;
+  const ceilingProjectCost=Math.max(max,0)+rehab+closing+holding+financing+contingency;
   const ceilingCapitalNeed=Math.max(ceilingProjectCost-buyer,0);
   $("ceilingProjectCost").textContent=money(ceilingProjectCost);
   $("ceilingCapitalNeed").textContent=money(ceilingCapitalNeed);
@@ -695,7 +695,7 @@ function calculateDealUI(){
   $("uwArv").textContent=money(arv); $("uwMax").textContent=money(max); $("uwRehab").textContent=money(rehab);
   $("uwBid").textContent=money(bid); $("uwCapital").textContent=money(need); $("uwBidRoom").textContent=money(room);
   const status=$("dealStatus");
-  if(status) status.innerHTML=arv<=0||purchase<=0?'<div class="status yellow">ENTER AN ARV AND CURRENT OR OPENING BID — ESTIMATES INCOMPLETE</div>':room<0?'<div class="status red">CURRENT BID IS ABOVE YOUR CALCULATED ACQUISITION CEILING</div>':room===0?'<div class="status yellow">CURRENT BID IS AT THE CALCULATED CEILING</div>':'<div class="status green">CURRENT BID IS BELOW THE CALCULATED CEILING</div>';
+  if(status) status.innerHTML=arv<=0||purchase<=0?'<div class="status yellow">ENTER AN ARV AND CURRENT OR OPENING BID — ESTIMATES INCOMPLETE</div>':max<=0?'<div class="status red">NO SUPPORTABLE ACQUISITION PRICE AT THESE ASSUMPTIONS</div>':room<0?'<div class="status red">ENTERED BID IS ABOVE YOUR CALCULATED ACQUISITION CEILING</div>':room===0?'<div class="status yellow">CURRENT BID IS AT THE CALCULATED CEILING</div>':'<div class="status green">CURRENT BID IS BELOW THE CALCULATED CEILING</div>';
   return {arv,rehab,closing,holding,selling,financing,profit,contingency,buyer,bid,purchase,max,project,need,room,spread,ceilingProjectCost,ceilingCapitalNeed};
 }
 
