@@ -109,11 +109,11 @@ html.rol-property-embed .section-shell{margin-top:10px}
 <header>
   <div class="container nav">
     <div class="logo">RO<span>'Lyfe</span> Auction Capital Machine™</div>
-    <button class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" onclick="toggleMobileNav()">☰</button>
-    <nav class="nav-links" id="mainNavLinks">
+    <button class="mobile-nav-toggle" type="button" aria-label="Open section directory" aria-controls="mainNavLinks" aria-expanded="false" onclick="toggleMobileNav()">☰ Section Directory</button>
+    <nav class="nav-links" id="mainNavLinks" aria-label="Section directory"><div class="auction-directory-label">SECTION DIRECTORY <span>Choose a tool to open</span></div>
       <a href="#dashboard">Dashboard</a><a href="#intake">Auction</a><a href="#analysis">Deal</a>
       <a href="#contractor">Contractor</a><a href="#rehabSection">Rehab</a><a href="#taxLien">Tax/Lien</a><a href="#taxYield">Tax Yield / OTC</a>
-      <a href="#bidReadiness">How Much Do I Need?</a><a href="#underwriting">Underwriting</a><a href="#capital">Capital</a><a href="#globalIntelligence">Global</a><a href="#research">Research</a><a href="#markets">Markets</a><a href="#calculators">Auction Tools</a><a href="#vault">Link Vault</a><a href="./investor-pathway.html" target="_blank" rel="noopener">Investor Profile</a><a href="./tax-sale-state-guide.html" target="_blank" rel="noopener">State Strategy Map</a>
+      <a href="#bidReadiness">How Much Do I Need?</a><a href="#underwriting">Underwriting</a><a href="#capital">Capital</a><a href="#globalIntelligence">Global</a><a href="#research">Research</a><a href="#markets">Trading / Markets</a><a href="#calculators">Auction Tools</a><a href="#vault">Link Vault</a><a href="./investor-pathway.html" target="_blank" rel="noopener">Investor Profile</a><a href="./tax-sale-state-guide.html" target="_blank" rel="noopener">State Strategy Map</a>
     </nav>
     <details id="auctionTopTools"><summary>Tools &amp; RO’Lyfe Hub</summary><div id="auctionTopToolsBody"></div></details>
   </div>
@@ -500,13 +500,13 @@ html.rol-property-embed .section-shell{margin-top:10px}
 <section class="bo-upgrade" id="markets"><div class="container">
   <div class="badge">BACK OFFICE UPGRADE • MARKET CONFIRMATION</div>
   <h2 class="bo-title">RO’Lyfe Back Office — Market & Risk Console</h2>
-  <p class="bo-sub">A combined command layer for property opportunities, capital decisions, and stock-first market review. Trading indicators here are a manual checklist—not an automated buy/sell signal. Define the underlying stock’s invalidation before considering an option.</p>
+  <details id="auctionTradingFold" class="auction-trading-fold"><summary><span><strong>Trading &amp; Market Tools</strong><small>Live chart · scanner · indicators · risk ladder · options</small></span><span class="auction-fold-action" aria-hidden="true"></span></summary><div class="auction-trading-body"><p class="bo-sub">A combined command layer for property opportunities, capital decisions, and stock-first market review. Trading indicators here are a manual checklist—not an automated buy/sell signal. Define the underlying stock’s invalidation before considering an option.</p>
   <div class="bo-grid">
     <article class="bo-card">
       <h3>RO’Lyfe Live Candlestick Chart</h3><div class="bo-note">Tickerbot OHLCV candles · calculated EMA, VWAP and momentum studies. Select a symbol and timeframe, then load the chart. Provider coverage and timestamps are shown inside the chart.</div>
       <div class="bo-form"><div class="bo-field"><label for="boAssetPick">Quick symbol list · choose to load chart</label><select id="boAssetPick"><option value="">Choose a stock or crypto…</option><optgroup label="Stocks · Core Watchlist"><option value="NASDAQ:AAPL">AAPL · Apple</option><option value="NASDAQ:NVDA">NVDA · NVIDIA</option><option value="NASDAQ:TSLA">TSLA · Tesla</option><option value="AMEX:SPY">SPY · S&amp;P 500 ETF</option><option value="NASDAQ:QQQ">QQQ · Nasdaq 100 ETF</option><option value="NASDAQ:AMD">AMD · Advanced Micro Devices</option><option value="NASDAQ:MSFT">MSFT · Microsoft</option><option value="NASDAQ:AMZN">AMZN · Amazon</option><option value="NASDAQ:META">META · Meta</option><option value="NYSE:PLTR">PLTR · Palantir</option></optgroup><optgroup label="Crypto · Core Watchlist"><option value="BINANCE:BTCUSDT">BTCUSDT · Bitcoin</option><option value="BINANCE:ETHUSDT">ETHUSDT · Ethereum</option><option value="BINANCE:SOLUSDT">SOLUSDT · Solana</option><option value="BINANCE:XRPUSDT">XRPUSDT · XRP</option><option value="BINANCE:LINKUSDT">LINKUSDT · Chainlink</option></optgroup></select><label for="boSymbol">Or enter a symbol manually</label><input id="boSymbol" value="NASDAQ:AAPL" maxlength="40" autocomplete="off"></div><div class="bo-field"><label for="boInterval">Chart interval</label><select id="boInterval"><option value="D">1D</option><option value="240">4H</option><option value="60">1H</option><option value="15">15M</option><option value="5">5M</option><option value="W">1W</option></select></div></div>
       <div class="bo-actions"><button class="primary" id="boLoadChart" type="button">Load Chart</button><a class="bo-btn" href="https://rolrichman.github.io/RO-Lyfe-Trading-Intelligence-Classroom/live-chart-desk/" target="_blank" rel="noopener noreferrer">Open Live Chart Desk ↗</a></div>
-      <iframe class="bo-chart" id="boChart" title="RO’Lyfe live candlestick chart with calculated indicators" loading="lazy" referrerpolicy="no-referrer" src="https://rolrichman.github.io/RO-Lyfe-Trading-Intelligence-Classroom/live-chart-desk/?embed=auction&amp;symbol=AAPL&amp;interval=1d"></iframe>
+      <iframe class="bo-chart" id="boChart" title="RO’Lyfe live candlestick chart with calculated indicators" loading="lazy" referrerpolicy="no-referrer"></iframe>
     </article>
     <article class="bo-card">
       <h3>RO’Lyfe Confirmation Gauge</h3><div class="bo-note">Tick only what your own chart confirms. The score summarizes checklist completion, not probability of profit.</div>
@@ -522,7 +522,7 @@ html.rol-property-embed .section-shell{margin-top:10px}
       <div class="bo-results"><div class="bo-result"><small>Property value / ARV</small><strong>VERIFY COMPS</strong></div><div class="bo-result"><small>Title / liens</small><strong>VERIFY RECORDS</strong></div><div class="bo-result"><small>Taxes / redemption</small><strong>VERIFY COUNTY</strong></div><div class="bo-result"><small>Funding / terms</small><strong>VERIFY LENDER</strong></div></div>
       <div class="bo-warning">Before a bid: verify auction terms, occupancy/access, title and liens, tax status, rehab scope, closing/holding/selling costs, lender eligibility, and contingency. Treat incomplete inputs as RESEARCH REQUIRED.</div>
     </article>
-  </div>
+  </div></div></details>
 </div></section>
 
 <section class="bo-upgrade" id="calculators"><div class="container">
@@ -641,9 +641,9 @@ const num = id => Number($(id)?.value || 0) || 0;
 const val = id => ($(id)?.value || "").trim();
 const money = n => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(Number(n)||0);
 
-function toggleMobileNav(){const nav=document.getElementById("mainNavLinks"),btn=document.querySelector(".mobile-nav-toggle");if(!nav||!btn)return;const open=nav.classList.toggle("mobile-open");btn.setAttribute("aria-expanded",open?"true":"false");btn.textContent=open?"✕":"☰";}
-document.addEventListener("click",function(e){if(!e.target.closest("header")){const nav=document.getElementById("mainNavLinks"),btn=document.querySelector(".mobile-nav-toggle");if(nav&&nav.classList.contains("mobile-open")){nav.classList.remove("mobile-open");if(btn){btn.setAttribute("aria-expanded","false");btn.textContent="☰";}}}});
-document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("#mainNavLinks a").forEach(a=>a.addEventListener("click",()=>{const nav=document.getElementById("mainNavLinks"),btn=document.querySelector(".mobile-nav-toggle");nav?.classList.remove("mobile-open");if(btn){btn.setAttribute("aria-expanded","false");btn.textContent="☰";}}));});
+function toggleMobileNav(){const nav=document.getElementById("mainNavLinks"),btn=document.querySelector(".mobile-nav-toggle");if(!nav||!btn)return;const open=nav.classList.toggle("mobile-open");btn.setAttribute("aria-expanded",open?"true":"false");btn.textContent=open?"✕ Close Directory":"☰ Section Directory";btn.setAttribute("aria-label",open?"Close section directory":"Open section directory");}
+document.addEventListener("click",function(e){if(!e.target.closest("header")){const nav=document.getElementById("mainNavLinks"),btn=document.querySelector(".mobile-nav-toggle");if(nav&&nav.classList.contains("mobile-open")){nav.classList.remove("mobile-open");if(btn){btn.setAttribute("aria-expanded","false");btn.textContent="☰ Section Directory";btn.setAttribute("aria-label","Open section directory");}}}});
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("#mainNavLinks a").forEach(a=>a.addEventListener("click",()=>{const nav=document.getElementById("mainNavLinks"),btn=document.querySelector(".mobile-nav-toggle");nav?.classList.remove("mobile-open");if(btn){btn.setAttribute("aria-expanded","false");btn.textContent="☰ Section Directory";btn.setAttribute("aria-label","Open section directory");}}));});
 function toggleSection(button){
   const shell=button.closest(".section-shell");
   if(shell){const open=shell.classList.toggle("open");button.setAttribute("aria-expanded",String(open));}
@@ -1008,7 +1008,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  const selected=$('boInterval')?.value||'D';
  const intervals={D:'1d',240:'4h',60:'1h',15:'15m',5:'5m'};
  const interval=intervals[selected]||'1d';
- const frame=$('boChart');if(!frame)return;
+ const frame=$('boChart');if(!frame||!$('auctionTradingFold')?.open)return;
  const base='https://rolrichman.github.io/RO-Lyfe-Trading-Intelligence-Classroom/live-chart-desk/';
  const existing=frame.getAttribute('src')||'';
  const target=base+'?embed=auction&symbol='+encodeURIComponent(sym)+'&interval='+encodeURIComponent(interval);
@@ -1028,6 +1028,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  }
  frame.src=target;
 }
+ $('auctionTradingFold')?.addEventListener('toggle',()=>{if($('auctionTradingFold').open&&!$('boChart')?.getAttribute('src'))chart();});
  $('boLoadChart')?.addEventListener('click',chart);
  $('boAssetPick')?.addEventListener('change',()=>{const pick=$('boAssetPick'),field=$('boSymbol');if(!pick.value||!field)return;field.value=pick.value;chart();});
  $('boSymbol')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();chart();}});
@@ -1315,5 +1316,28 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 }
 @media print{#auctionTopTools,#auctionQuickDock{display:none!important}}
 </style><script id="auction-compact-shell-script">(()=>{"use strict";const g=id=>document.getElementById(id),mq=matchMedia("(max-width:900px)"),top=g("auctionTopTools"),topBody=g("auctionTopToolsBody"),root=document.documentElement;const dock=document.createElement("div");dock.id="auctionQuickDock";dock.hidden=true;dock.innerHTML='<details id="auctionQuickShortcuts"><summary>Quick tools</summary><div id="auctionQuickActions"></div></details>';document.body.append(dock);const quick=g("auctionQuickShortcuts"),actions=g("auctionQuickActions"),saved=new Map();function move(el,to){if(!el||el.parentNode===to)return;if(!saved.has(el)){const marker=document.createComment("auction original location");el.before(marker);saved.set(el,marker)}to.append(el)}function apply(){if(mq.matches){move(g("rol-global-tools"),topBody);move(document.querySelector(".rol-trigger"),topBody);for(const sel of [".rol-fixed",".rol-gapper-trigger",".rol-review-trigger",".back-to-top",".rol-agent"])move(document.querySelector(sel),actions);const agent=document.querySelector(".rol-agent");if(agent&&agent.textContent.trim()==="◈"){agent.dataset.auctionOriginalLabel=agent.textContent;agent.textContent="AI Underwriter"}move(document.querySelector(".ai-underwriter-float"),dock);move(document.querySelector(".rol-ai-fab"),dock);dock.hidden=false}else{for(const [el,marker] of saved){if(marker.parentNode)marker.after(el);marker.remove()}saved.clear();const agent=document.querySelector(".rol-agent");if(agent?.dataset.auctionOriginalLabel){agent.textContent=agent.dataset.auctionOriginalLabel;delete agent.dataset.auctionOriginalLabel}top.open=false;quick.open=false;dock.hidden=true}}let queued=false;const obs=new MutationObserver(()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;apply()})});obs.observe(document.body,{childList:true});const nav=document.querySelector("body>header>.nav");if(nav)obs.observe(nav,{childList:true});if(mq.addEventListener)mq.addEventListener("change",apply);else mq.addListener(apply);window.addEventListener("load",apply);apply();top.addEventListener("toggle",()=>{if(top.open)quick.open=false});quick.addEventListener("toggle",()=>{if(quick.open)top.open=false});actions.addEventListener("click",e=>{if(e.target.closest("button"))quick.open=false});document.addEventListener("click",e=>{if(mq.matches&&quick.open&&!dock.contains(e.target))quick.open=false});})();</script><script src="./js/bid-readiness.js?v=20261207-2"></script>
+<style id="auction-directory-refresh">
+body>header{position:relative;top:auto}
+body>header>.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;min-height:0}
+body>header .logo{flex:1 1 auto;min-width:0;max-width:100%;font-size:clamp(15px,2vw,20px);line-height:1.3}
+body>header #mainNavLinks{order:2;flex:0 0 100%;width:100%;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;padding:12px;background:var(--panel,#102239);border:1px solid var(--border2,#627f9c);border-radius:12px;box-shadow:0 4px 12px #0003}
+.auction-directory-label{grid-column:1/-1;font-weight:800;font-size:13px;letter-spacing:.08em;color:var(--text,#fff);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.auction-directory-label span{letter-spacing:0;font-weight:400;font-size:12px;color:var(--muted,#b9cce1)}
+body>header #mainNavLinks a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;min-width:0;padding:8px 10px;border:1px solid #6a91b1;border-radius:9px;background:#15324c;color:#f2f9ff!important;font-weight:750;font-size:13px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;text-decoration:none;box-shadow:0 2px 5px #0003;cursor:pointer;-webkit-tap-highlight-color:#f59e0b44;touch-action:manipulation}
+body>header #mainNavLinks a:hover,body>header #mainNavLinks a:focus-visible,body>header #mainNavLinks a[aria-current="location"]{background:#234d6a;border-color:#ffbd65;outline:2px solid #ffbd65;outline-offset:1px}
+body>header #mainNavLinks a[href="#bidReadiness"]{background:#fbbf24;color:#172231!important;border-color:#ffe0a0}
+body>header .mobile-nav-toggle{min-height:44px;min-width:44px;max-width:none!important;width:auto;font-weight:800;font-size:13px;line-height:1.25;background:#15324c;color:#f2f9ff;border:1px solid #6a91b1;padding:10px 12px;white-space:normal;flex:0 1 auto;touch-action:manipulation}
+.auction-trading-fold{border:1px solid var(--border2,#6284a0);border-radius:13px;background:var(--panel,#12263b);margin:12px 0;min-width:0}
+.auction-trading-fold>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px;min-height:56px;cursor:pointer;border-radius:12px;background:#15324c;color:#f2f9ff;touch-action:manipulation}
+.auction-trading-fold>summary::-webkit-details-marker{display:none}.auction-trading-fold>summary strong,.auction-trading-fold>summary small{display:block}.auction-trading-fold>summary small{font-size:12px;font-weight:400;color:#c5d9eb;margin-top:4px}.auction-fold-action{font-weight:800;font-size:13px;flex:none}.auction-fold-action::after{content:"Open ▼"}.auction-trading-fold[open] .auction-fold-action::after{content:"Close ▲"}.auction-trading-fold>summary:focus-visible{outline:2px solid #ffbd65;outline-offset:2px}.auction-trading-body{padding:12px;min-width:0}
+@media(max-width:900px){body>header #mainNavLinks{display:none;grid-template-columns:repeat(2,minmax(0,1fr));max-height:60dvh;overflow:auto;overscroll-behavior:contain}body>header #mainNavLinks.mobile-open{display:grid}body>header .logo{flex:1 1 130px}body>header .mobile-nav-toggle{display:block} }
+@media(max-width:360px){body>header #mainNavLinks{grid-template-columns:1fr}.auction-trading-body{padding:7px}}
+</style><script id="auction-directory-behavior">(()=>{
+const nav=document.getElementById("mainNavLinks"),fold=document.getElementById("auctionTradingFold");
+function revealTrading(id){if(id==="markets"&&fold)fold.open=true;}
+function active(){const hash=location.hash;nav?.querySelectorAll('a[href^="#"]').forEach(a=>{if(hash&&a.hash===hash)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")});revealTrading(hash.slice(1));}
+nav?.addEventListener("click",e=>{const a=e.target.closest?.('a[href^="#"]');if(!a)return;const target=document.getElementById(a.hash.slice(1));if(!target)return;revealTrading(target.id);const shell=target.querySelector(".section-shell")||target.closest(".section-shell");if(shell){shell.classList.add("open");shell.querySelector(".section-toggle")?.setAttribute("aria-expanded","true");}const btn=document.querySelector(".mobile-nav-toggle");nav.classList.remove("mobile-open");if(btn){btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open section directory");btn.textContent="☰ Section Directory";}e.preventDefault();if(location.hash!==a.hash)history.pushState(null,"",a.hash);active();requestAnimationFrame(()=>target.scrollIntoView({block:"start",behavior:"auto"}));});
+window.addEventListener("hashchange",active);window.addEventListener("popstate",active);active();
+})();</script>
 </body>
 </html>
