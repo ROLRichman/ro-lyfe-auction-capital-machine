@@ -1,0 +1,35 @@
+/* RO'Lyfe Clear Controls v1.0 — opt-in, scoped to form and directory surfaces. */
+:root{--rol-control-bg:#f4f8fc;--rol-control-ink:#102238;--rol-control-border:#91b5d1;--rol-control-focus:#ffb340;--rol-action-bg:#163a59;--rol-action-ink:#f7fbff;--rol-action-edge:#8bb9dc;--rol-primary-bg:#ffbd57;--rol-primary-ink:#172235}
+.rol-clear-controls :is(.field,.bo-field,.br-inputs label,.acx-field,.rol-grid label,.rol-map-query-wrap,.rol-option-grid label,.form-grid label,#demo label){min-width:0}
+.rol-clear-controls :is(.field label,.bo-field label,.br-inputs label,.acx-field label,.rol-grid label,.rol-map-query-wrap label,.rol-option-grid label,.form-grid label,#demo label){font-size:16px!important;line-height:1.4!important;font-weight:750!important;color:var(--text,#f4f8ff)!important;overflow-wrap:anywhere}
+.rol-clear-controls :is(.field,.bo-field,.br-inputs,.acx-field,.rol-grid,.rol-map-query-wrap,.rol-option-grid,.form-grid,#demo) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=hidden]):not([type=button]):not([type=submit]),select,textarea),.rol-clear-controls :is(.bo-search,#rolMapAddress){background:var(--rol-control-bg)!important;color:var(--rol-control-ink)!important;border:2px solid var(--rol-control-border)!important;border-radius:9px!important;min-height:48px!important;padding:10px 12px!important;font-size:16px!important;font-weight:650!important;line-height:1.35!important;max-width:100%;min-width:0;color-scheme:light;box-shadow:0 2px 5px #0002;caret-color:#102238}
+.rol-clear-controls :is(.field,.bo-field,.br-inputs,.acx-field,.rol-grid,.rol-map-query-wrap,.rol-option-grid,.form-grid,#demo) :is(input,textarea)::placeholder,.rol-clear-controls .bo-search::placeholder{color:#516478!important;opacity:1}
+.rol-clear-controls :is(.field,.bo-field,.br-inputs,.acx-field,.rol-grid,.rol-map-query-wrap,.rol-option-grid,.form-grid,#demo) :is(input,select,textarea):focus-visible,.rol-clear-controls .bo-search:focus-visible{outline:3px solid var(--rol-control-focus)!important;outline-offset:2px!important;border-color:#a55b00!important}
+.rol-clear-controls :is(.field,.bo-field,.br-inputs,.acx-field,.rol-grid,.form-grid,#demo) :is(input[readonly],input:disabled,select:disabled,textarea:disabled){background:#dbe5ed!important;color:#394c5e!important;opacity:1!important;border-style:dashed!important}
+.rol-clear-controls :is(.field small,.bo-field small,.br-inputs small,.acx-field small,.bo-note,.br-panel p,.br-panel small,.br-checks label){font-size:14px!important;line-height:1.55!important;color:var(--text,#e8f4ff)!important;opacity:.94}
+.rol-clear-controls :is(.btn,.action-btn,.secondary-btn,.bo-btn,.bo-actions button,.br-actions button,.br-cta-link,.acx-actions button,.map-mode-bar button,.auction-map-actions button,.section-toggle,.auction-trading-fold>summary,.surplus-dropdown>summary,#mainNavLinks a,.mobile-nav-toggle,.br-link){border:2px solid var(--rol-action-edge)!important;background:var(--rol-action-bg)!important;color:var(--rol-action-ink)!important;min-height:44px;line-height:1.35!important;font-weight:750!important;font-size:15px!important;border-radius:10px!important;text-decoration:none!important;white-space:normal!important;overflow-wrap:anywhere;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 5px #0004}
+.rol-clear-controls :is(.btn.primary,.action-btn.primary,.bo-actions .primary,.acx-actions .primary,.br-actions [data-br-example],.br-cta-link,#mainNavLinks a[href="#bidReadiness"]){background:var(--rol-primary-bg)!important;color:var(--rol-primary-ink)!important;border-color:#ffe0a6!important}
+.rol-clear-controls :is(.btn,.action-btn,.secondary-btn,.bo-btn,.bo-actions button,.br-actions button,.br-cta-link,.acx-actions button,.map-mode-bar button,.auction-map-actions button,.section-toggle,.auction-trading-fold>summary,.surplus-dropdown>summary,#mainNavLinks a,.mobile-nav-toggle,.br-link):focus-visible{outline:3px solid var(--rol-control-focus)!important;outline-offset:3px!important}
+.rol-clear-controls :is(.btn,.action-btn,.secondary-btn,.bo-btn,.bo-actions button,.br-actions button,.br-cta-link,.acx-actions button,.map-mode-bar button,.auction-map-actions button,.section-toggle,.auction-trading-fold>summary,.surplus-dropdown>summary,#mainNavLinks a,.mobile-nav-toggle,.br-link):hover{box-shadow:0 0 0 2px var(--rol-control-focus),0 3px 8px #0004}
+.rol-clear-controls :is(button:disabled,.btn[aria-disabled=true]){opacity:.6;cursor:not-allowed;box-shadow:none}
+.rol-clear-controls :is(.section-toggle-title strong,.auction-trading-fold>summary strong){font-size:18px!important;font-weight:800!important}
+.rol-clear-controls .section-toggle-title small{font-size:12px!important;color:#ffd797!important}
+.rol-clear-controls .section-chevron{font-size:20px!important;color:#fff!important}
+.rol-clear-controls .br-link{padding:10px 14px;align-content:center}
+.rol-clear-controls .br-inputs{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rol-clear-controls .br-inputs label{border:1px solid var(--rol-action-edge);border-radius:12px;padding:12px;background:var(--panel3,#142a42);gap:9px}
+.rol-clear-controls .br-inputs label:focus-within{outline:2px solid var(--rol-control-focus);outline-offset:2px}
+.rol-clear-controls .br-panel .br-metric{border:2px solid var(--rol-control-border);background:var(--panel3,#142a42);padding:15px}
+.rol-clear-controls .br-panel .br-metric small{font-weight:700;font-size:15px!important}
+.rol-clear-controls .br-panel .br-metric strong{font-size:clamp(23px,3.2vw,32px);color:var(--text,#fff)}
+.rol-clear-controls .br-panel .br-total{border:3px solid var(--rol-control-focus);background:var(--panel3,#142a42)}
+.rol-clear-controls .br-panel .br-total strong{font-size:clamp(30px,5vw,42px)}
+.rol-clear-controls .br-checks label{padding:10px;min-height:44px;align-items:center;border:1px solid var(--rol-action-edge);border-radius:9px}
+.rol-clear-controls .br-checks input{width:22px;height:22px;flex:none}
+.rol-clear-controls .br-cta{margin:20px 0 8px;padding:18px;border:2px solid var(--rol-action-edge);border-radius:12px}
+.rol-clear-controls .br-cta-link{display:inline-flex;align-items:center;padding:12px 18px;margin-top:8px}
+.rol-clear-controls .br-step{font-size:12px;letter-spacing:.06em;color:var(--text,#fff);font-weight:800}
+.rol-clear-controls .br-example-note:not(:empty){font-size:15px;font-weight:700;color:var(--text,#fff);padding:10px;border-left:3px solid var(--rol-control-focus);margin:8px 0}
+@media(max-width:1050px){.rol-clear-controls .br-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rol-clear-controls .br-inputs{grid-template-columns:minmax(0,1fr)}.rol-clear-controls .br-cta-link{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.rol-clear-controls :is(.btn,.br-actions button,#mainNavLinks a){animation:none!important;transition:none!important}}
