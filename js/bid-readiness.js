@@ -5,7 +5,7 @@ const num=v=>Math.max(0,Number.isFinite(Number(v))?Number(v):0);
 const money=v=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(v);
 function calculate(x={}){
  const price=num(x.price), deposit=num(x.deposit), fee=num(x.fee), closing=num(x.closing), rehab=num(x.rehab), holding=num(x.holding), reserve=num(x.reserve), cash=num(x.cash);
- const purchaseLoan=Math.min(price,num(x.purchaseLoan)), rehabLoan=Math.min(rehab,num(x.rehabLoan)), upfront=Math.min(rehab,num(x.upfront)), proof=num(x.proof);
+ const purchaseLoan=x.cashOnly?0:Math.min(Math.max(0,price-deposit),num(x.purchaseLoan)), rehabLoan=x.cashOnly?0:Math.min(rehab,num(x.rehabLoan)), upfront=Math.min(rehab,num(x.upfront)), proof=num(x.proof);
  const creditedDeposit=Math.min(price,deposit), excessDeposit=Math.max(0,deposit-price);
  const requestedFunding=purchaseLoan+rehabLoan, projectCost=price+fee+closing+rehab+holding;
  const buyerPurchaseCash=Math.max(0,price-purchaseLoan), closingCash=Math.max(0,buyerPurchaseCash-creditedDeposit)+closing;
@@ -14,8 +14,8 @@ function calculate(x={}){
  const reserveTarget=bidCash+closingCash+rehabLiquidity+holding+reserve;
  const liquidityTarget=Math.max(reserveTarget,proof), gap=Math.max(0,liquidityTarget-cash);
  const noLoanTarget=deposit+fee+Math.max(0,price-creditedDeposit)+closing+rehab+holding+reserve;
- const invalid=deposit>price&&price>0||num(x.purchaseLoan)>price||num(x.rehabLoan)>rehab;
- return {price,deposit,fee,closing,rehab,holding,reserve,cash,purchaseLoan,rehabLoan,requestedFunding,projectCost,bidCash,closingCash,rehabCash,rehabLiquidity,transactionCash,reserveTarget,proof,liquidityTarget,gap,noLoanTarget,excessDeposit,invalid,complete:price>0&&x.depositKnown===true&&x.termsKnown===true,approved:x.approved===true,cashOnly:x.cashOnly===true};
+ const invalid=(deposit>price&&price>0)||(!x.cashOnly&&(num(x.purchaseLoan)>Math.max(0,price-deposit)||num(x.rehabLoan)>rehab));
+ return {price,deposit,fee,closing,rehab,holding,reserve,cash,purchaseLoan,rehabLoan,requestedFunding,projectCost,bidCash,closingCash,rehabCash,rehabLiquidity,transactionCash,reserveTarget,proof,liquidityTarget,gap,noLoanTarget,excessDeposit,invalid,complete:price>0&&x.depositKnown===true&&x.termsKnown===true&&x.deposit!==""&&x.deposit!=null,approved:x.approved===true,cashOnly:x.cashOnly===true};
 }
 root.ROLyfeBidReadiness={calculate,money};
 const fields=[
@@ -43,8 +43,8 @@ function mount(host){
  function update(){const x=read(),r=calculate(x);const empty=x.price==="";for(const [key] of outs){const el=q('[data-br-out="'+key+'"]');el.textContent=empty?"—":money(r[key]);}
  const parts=[["Auction cash",r.bidCash],["Additional closing cash",r.closingCash],["Repair liquidity",r.rehabLiquidity],["Other cash costs",r.holding],["Extra reserve",r.reserve]];
  q(".br-bars").innerHTML=parts.map(([label,v])=>'<div class="br-bar-row"><span>'+label+'</span><span>'+money(v)+'</span><div class="br-track"><div style="width:'+Math.min(100,r.reserveTarget>0?v/r.reserveTarget*100:0)+'%"></div></div></div>').join("");
- q(".br-status").textContent=empty?"Enter the home price or load the example.":r.invalid?"Review inputs: deposit or requested financing exceeds the relevant cost.":r.cashOnly?"Cash-only auction: do not rely on financing at closing. Plan for the no-financing cash target and confirm rules.":!r.complete?"Not ready — verify the auction deposit, terms and financing eligibility.":r.gap>0?"Not ready — estimated additional cash needed: "+money(r.gap)+".":r.requestedFunding>0&&!r.approved?"Cash target met in this illustration; financing and timing still require approval.":"Estimated cash target met — final human review and official terms still required.";
- if(r.cashOnly){q('[data-br-out="liquidityTarget"]').textContent=money(Math.max(r.noLoanTarget,r.proof));q('[data-br-out="gap"]').textContent=money(Math.max(0,Math.max(r.noLoanTarget,r.proof)-r.cash));}
+ q(".br-status").textContent=empty?"Enter the home price or load the example.":r.invalid?"Review inputs: deposit and requested purchase funding exceed the purchase price, or repair funding exceeds repair costs. Funding displayed is capped; verify any deposit reimbursement with the lender.":r.cashOnly?"Cash-only auction: do not rely on financing at closing. Plan for the no-financing cash target and confirm rules.":!r.complete?"Not ready — verify the auction deposit, terms and financing eligibility.":r.gap>0?"Not ready — estimated additional cash needed: "+money(r.gap)+".":r.requestedFunding>0&&!r.approved?"Cash target met in this illustration; financing and timing still require approval.":"Estimated cash target met — final human review and official terms still required.";
+ 
  }
  function fill(x){for(const [key] of fields)q('[data-br-field="'+key+'"]').value=x[key]??"";for(const el of host.querySelectorAll("[data-br-check]"))el.checked=!!x[el.dataset.brCheck];update();}
  host.addEventListener("input",update);host.addEventListener("change",update);q("[data-br-example]").addEventListener("click",()=>fill(example));q("[data-br-clear]").addEventListener("click",()=>fill({}));
